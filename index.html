@@ -37,10 +37,27 @@
       mix-blend-mode:screen;
       animation:drift 16s ease-in-out infinite alternate;
     }
-    .blob.one{left:-180px;top:-160px;background:radial-gradient(circle at 30% 30%,rgba(118,86,255,1),transparent 60%);}
-    .blob.two{right:-220px;top:40px;background:radial-gradient(circle at 30% 30%,rgba(0,220,255,1),transparent 60%);animation-duration:18s;}
-    .blob.three{left:5%;bottom:-260px;background:radial-gradient(circle at 30% 30%,rgba(255,64,129,1),transparent 60%);animation-duration:20s;}
-    @keyframes drift{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(40px,18px,0) scale(1.05);} }
+    .blob.one{
+      left:-180px;
+      top:-160px;
+      background:radial-gradient(circle at 30% 30%,rgba(118,86,255,1),transparent 60%);
+    }
+    .blob.two{
+      right:-220px;
+      top:40px;
+      background:radial-gradient(circle at 30% 30%,rgba(0,220,255,1),transparent 60%);
+      animation-duration:18s;
+    }
+    .blob.three{
+      left:5%;
+      bottom:-260px;
+      background:radial-gradient(circle at 30% 30%,rgba(255,64,129,1),transparent 60%);
+      animation-duration:20s;
+    }
+    @keyframes drift{
+      from{transform:translate3d(0,0,0) scale(1);}
+      to{transform:translate3d(40px,18px,0) scale(1.05);}
+    }
 
     .wrap{
       min-height:100%;
@@ -127,7 +144,11 @@
       background:linear-gradient(135deg,rgba(118,86,255,0.68),rgba(0,220,255,0.40));
     }
 
-    .left{display:flex;align-items:center;gap:12px;}
+    .left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
     .icon{
       width:28px;height:28px;
       border-radius:12px;
@@ -140,7 +161,10 @@
       font-weight:700;
       flex:0 0 auto;
     }
-    .chev{font-size:18px;opacity:0.65;}
+    .chev{
+      font-size:18px;
+      opacity:0.65;
+    }
 
     .footer{
       padding:12px 18px 18px;
@@ -171,7 +195,7 @@
         <div class="avatar" id="avatar">JL</div>
         <div>
           <h1 id="name">Judah Lynch</h1>
-          <div class="sub" id="tagline">Architecture • Fitness • Real Estate</div>
+          <div class="sub" id="tagline">Architecture Student • Real Estate Development Intern</div>
         </div>
       </div>
 
@@ -187,11 +211,11 @@
   </main>
 
   <script>
-    // You can tweak this object later without touching the HTML/CSS
+    // Profile config
     const profile = {
       name: "Judah Lynch",
       initials: "JL",
-      tagline: "Architecture • Fitness • Real Estate",
+      tagline: "Architecture Student • Real Estate Development Intern",
       contactVcfPath: "/contact.vcf",
       buttons: [
         {
@@ -202,15 +226,9 @@
           primary: true
         },
         {
-          label: "Instagram",
-          sub: "@jlynchlifts",
-          url: "https://instagram.com/jlynchlifts",
-          icon: "IG"
-        },
-        {
           label: "LinkedIn",
           sub: "Connect",
-          url: "https://linkedin.com/in/YOUR-LINKEDIN",
+          url: "https://www.linkedin.com/in/judah-lynch-7186a4192/",
           icon: "in"
         },
         {
@@ -250,7 +268,8 @@
       icon.textContent = btn.icon || "↗";
 
       const text = document.createElement("div");
-      text.innerHTML = `<strong>${btn.label}</strong><br/><span>${btn.sub || ""}</span>`;
+      text.innerHTML =
+        `<strong>${btn.label}</strong><br/><span>${btn.sub || ""}</span>`;
 
       left.appendChild(icon);
       left.appendChild(text);
